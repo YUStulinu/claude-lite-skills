@@ -1,15 +1,17 @@
 ---
 name: clause-lite-free-contract-explained-in-plain-english
 description: Explain a contract the user pastes (lease, job offer, freelance or service agreement, terms of a loan or subscription) in plain English - what they must pay, what they must do, deadlines, notice periods, penalties and one-sided terms - with every point backed by a word-for-word quote from the contract. Instructions only, nothing to install. Use when the user asks what a contract means, what it costs them, or whether anything in it is unusual.
-summary: Paste a contract and get it in plain English - what you pay, what you must do, deadlines, penalties and one-sided terms. Every point quotes the exact sentence it comes from, so nothing is made up. Free, nothing to install.
-version: 1.0.0
-tags: [legal, contracts, contract-review, lease, plain-english, freelance, free]
-keywords: [contract review, contract explained, lease, rental agreement, job offer, terms, plain english, legal, free]
-use_cases:
-  - What does this lease make me pay?
-  - Explain this contract in plain English
-  - How do I get out of this agreement?
-  - Is anything in this contract one-sided?
+license: MIT
+metadata:
+  summary: Paste a contract and get it in plain English - what you pay, what you must do, deadlines, penalties and one-sided terms. Every point quotes the exact sentence it comes from, so nothing is made up. Free, nothing to install.
+  version: 1.0.0
+  tags: [legal, contracts, contract-review, lease, plain-english, freelance, free]
+  keywords: [contract review, contract explained, lease, rental agreement, job offer, terms, plain english, legal, free]
+  use_cases:
+    - What does this lease make me pay?
+    - Explain this contract in plain English
+    - How do I get out of this agreement?
+    - Is anything in this contract one-sided?
 ---
 
 # Clause Lite: free contract explained in plain English
@@ -43,6 +45,12 @@ date or a right is worse than none, so every point you make must quote the contr
 
 The contract goes to the model that runs you. Tell the user in one sentence the first time, and
 suggest they remove names, addresses and ID numbers before pasting.
+
+## Example
+
+**Input:** A pasted apartment lease.
+
+**Output:** In short: 12-month lease. Money: 750 a month - "The monthly rent is 750 EUR"; deposit two months. Getting out: 60 days notice - "either party may terminate with sixty (60) days written notice". Watch out: you pay all repairs under 200 - "repairs below 200 EUR are borne by the Tenant".
 
 ## Safety
 

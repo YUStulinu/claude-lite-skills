@@ -1,15 +1,17 @@
 ---
 name: minutes-lite-free-meeting-minutes-from-transcript
 description: Turn a meeting transcript the user pastes (from Zoom, Teams, Google Meet, Otter or any notes) into minutes with decisions, action items with owners and dates, and open questions, where every decision and action item carries a word-for-word quote from the transcript. Instructions only, nothing to install. Use when the user has a meeting, call or interview transcript and wants minutes, a summary, decisions or action items.
-summary: Paste a meeting transcript and get minutes with decisions, action items and open questions. Every decision and action item quotes the transcript word for word, and owners or dates nobody said stay blank. Free, nothing to install.
-version: 1.0.1
-tags: [meetings, minutes, transcript, action-items, decisions, productivity, free]
-keywords: [meeting minutes, meeting summary, transcript, action items, decisions, zoom, teams, google meet, free]
-use_cases:
-  - Write the minutes from this transcript
-  - What did we decide in this call?
-  - List the action items with owners
-  - Who agreed to send the report?
+license: MIT
+metadata:
+  summary: Paste a meeting transcript and get minutes with decisions, action items and open questions. Every decision and action item quotes the transcript word for word, and owners or dates nobody said stay blank. Free, nothing to install.
+  version: 1.0.1
+  tags: [meetings, minutes, transcript, action-items, decisions, productivity, free]
+  keywords: [meeting minutes, meeting summary, transcript, action items, decisions, zoom, teams, google meet, free]
+  use_cases:
+    - Write the minutes from this transcript
+    - What did we decide in this call?
+    - List the action items with owners
+    - Who agreed to send the report?
 ---
 
 # Minutes Lite: free meeting minutes from a transcript
@@ -41,6 +43,12 @@ or a deadline is worse than none, so every decision and action item must quote t
 ## Privacy: say this once
 
 The transcript goes to the model that runs you. Tell the user in one sentence the first time.
+
+## Example
+
+**Input:** A 20-minute call transcript where Ana says "Let's go with the cheaper vendor" and Dan says "I'll send the contract on Monday".
+
+**Output:** Decisions: use the cheaper vendor - quote: "Let's go with the cheaper vendor" (Ana). Action items: Dan - send the contract - Monday - quote: "I'll send the contract on Monday". Open questions: none raised.
 
 ## Safety
 

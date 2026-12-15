@@ -1,15 +1,17 @@
 ---
 name: ledger-lite-free-spending-summary-from-bank-statement
 description: Turn bank transactions the user pastes (rows copied from online banking, a CSV export, or a statement PDF's text) into a spending summary by category, the biggest expenses, recurring payments and subscriptions, with totals that add up and every figure traced to its rows. Instructions only, nothing to install. Use when the user asks where their money goes, wants a budget from a bank statement, or wants to find subscriptions.
-summary: Paste your bank transactions and see where your money goes, by category, with your subscriptions and biggest expenses. Every total is added up again before you see it, so numbers never come out of thin air. Free, nothing to install.
-version: 1.0.1
-tags: [finance, budget, bank-statement, spending, subscriptions, personal-finance, free]
-keywords: [bank statement, budget, spending, expenses, subscriptions, personal finance, csv, money, free]
-use_cases:
-  - Where did my money go last month?
-  - Which subscriptions am I paying for?
-  - Sort these transactions into categories
-  - What were my biggest expenses?
+license: MIT
+metadata:
+  summary: Paste your bank transactions and see where your money goes, by category, with your subscriptions and biggest expenses. Every total is added up again before you see it, so numbers never come out of thin air. Free, nothing to install.
+  version: 1.0.1
+  tags: [finance, budget, bank-statement, spending, subscriptions, personal-finance, free]
+  keywords: [bank statement, budget, spending, expenses, subscriptions, personal finance, csv, money, free]
+  use_cases:
+    - Where did my money go last month?
+    - Which subscriptions am I paying for?
+    - Sort these transactions into categories
+    - What were my biggest expenses?
 ---
 
 # Ledger Lite: free spending summary from a bank statement
@@ -45,6 +47,12 @@ with a wrong total is worse than none, so every number you show must add up from
 
 The transactions go to the model that runs you. Tell the user in one sentence the first time, and
 suggest they remove account numbers before pasting.
+
+## Example
+
+**Input:** Forty pasted bank rows for March: rent, groceries, Netflix, Spotify, fuel, a salary payment.
+
+**Output:** Money out: 1,842.10. Housing 900.00, Groceries 412.35, Transport 180.00, Subscriptions 25.98 (Netflix 15.99, Spotify 9.99, monthly) ... Check: the categories add up to 1,842.10, the same as money out.
 
 ## Safety
 

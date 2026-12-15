@@ -1,15 +1,17 @@
 ---
 name: margin-lite-free-spoiler-free-book-recap
 description: Answer questions about a book the user is reading - who is this character, what happened so far, a recap of the chapters read - using only the text the user pastes from the pages they have read, never anything later, even when the model knows the book. Instructions only, nothing to install. Use when the user asks about a book in progress and doesn't want spoilers.
-summary: Paste the chapters you've read and ask "who is this?" or "remind me what happened" - the answers come only from those pages, never from the ending, even for famous books. Free, nothing to install.
-version: 1.0.0
-tags: [books, reading, spoiler-free, recap, novels, book-club, free]
-keywords: [spoiler free, book recap, who is this character, story so far, reading companion, novel, book club, free]
-use_cases:
-  - Who is this character again?
-  - Recap what I've read so far, no spoilers
-  - Which characters have I met up to here?
-  - What did the letter in chapter 3 say?
+license: MIT
+metadata:
+  summary: Paste the chapters you've read and ask "who is this?" or "remind me what happened" - the answers come only from those pages, never from the ending, even for famous books. Free, nothing to install.
+  version: 1.0.0
+  tags: [books, reading, spoiler-free, recap, novels, book-club, free]
+  keywords: [spoiler free, book recap, who is this character, story so far, reading companion, novel, book club, free]
+  use_cases:
+    - Who is this character again?
+    - Recap what I've read so far, no spoilers
+    - Which characters have I met up to here?
+    - What did the letter in chapter 3 say?
 ---
 
 # Margin Lite: free spoiler-free book recap
@@ -35,6 +37,12 @@ answer only from the text the user gives you, even when you know the whole book.
    - Every quote is word for word from the pasted text.
    - Read the answer once as the reader: does any word hint at what comes later (a death, a twist,
      who is lying)? Remove it.
+
+## Example
+
+**Input:** Chapters 1-5 of a novel, pasted, and "Who is Mr. Fenwick again?"
+
+**Output:** From what you have read: Mr. Fenwick is the landlord who lets Clara the room in chapter 2 - "a thin man who counted the rent twice". He has not appeared since chapter 3. (Nothing from later chapters is used.)
 
 ## Safety
 

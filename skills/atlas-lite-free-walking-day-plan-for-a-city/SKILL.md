@@ -1,15 +1,17 @@
 ---
 name: atlas-lite-free-walking-day-plan-for-a-city
 description: Plan a walking day (or a few days) in a city with the user's rules - how far they want to walk between places, must-sees, museums in the morning, a lunch break, a relaxed or busy pace - as a timed plan grouped by neighbourhood, with every opening hour and distance marked as checked by the user or as an estimate. Instructions only, nothing to install. Use when the user asks for a city itinerary, a walking tour, or what to see in a day.
-summary: Ask for "one day in Rome, max 1 km between sights, museums in the morning" and get a timed walking plan grouped by neighbourhood, with lunch and a rainy-day swap. Opening hours and distances you should check are marked, never guessed silently. Free, nothing to install.
-version: 1.0.0
-tags: [travel, itinerary, walking, city-break, trip-planner, sightseeing, free]
-keywords: [itinerary, walking tour, one day in, things to do, city break, trip planner, travel plan, free]
-use_cases:
-  - Plan one day in Rome, at most 1 km between sights
-  - A relaxed day in Vienna with a long lunch
-  - Two days in Barcelona, museums in the morning
-  - What can I see near the Louvre in an afternoon?
+license: MIT
+metadata:
+  summary: Ask for "one day in Rome, max 1 km between sights, museums in the morning" and get a timed walking plan grouped by neighbourhood, with lunch and a rainy-day swap. Opening hours and distances you should check are marked, never guessed silently. Free, nothing to install.
+  version: 1.0.0
+  tags: [travel, itinerary, walking, city-break, trip-planner, sightseeing, free]
+  keywords: [itinerary, walking tour, one day in, things to do, city break, trip planner, travel plan, free]
+  use_cases:
+    - Plan one day in Rome, at most 1 km between sights
+    - A relaxed day in Vienna with a long lunch
+    - Two days in Barcelona, museums in the morning
+    - What can I see near the Louvre in an afternoon?
 ---
 
 # Atlas Lite: free walking day plan for a city
@@ -35,6 +37,12 @@ a 40-minute walk they didn't want is worse than a short list, so you mark what y
 6. **Check the plan against the rules before you answer.** Every walk is under the user's limit,
    every must-see is in, nothing is planned outside "usually open" hours, and the day ends at a
    sensible time. Fix and recheck anything that breaks a rule.
+
+## Example
+
+**Input:** One day in Rome on a Tuesday from Termini, max 1 km between stops, museums in the morning.
+
+**Output:** 09:00 Palazzo Massimo (check: usually open, closed Mondays) - 1.5 h. Walk 0.9 km, 11 min. 10:45 Santa Maria Maggiore ... 13:00 lunch near Monti. Rainy-day swap: Trevi Fountain for the Pantheon. Distances are straight-line estimates.
 
 ## Safety
 

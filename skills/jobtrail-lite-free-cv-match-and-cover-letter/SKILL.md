@@ -1,14 +1,16 @@
 ---
 name: jobtrail-lite-free-cv-match-and-cover-letter
 description: Compare the user's CV with a job ad requirement by requirement, with a quote from the CV for every match, a match score from a fixed formula, the missing keywords, and a cover letter that uses only facts from the CV. Instructions only, nothing to install. Use when the user asks how well their CV or resume fits a job, which keywords they miss, or for a cover letter.
-summary: Paste your CV and a job ad. Your agent maps every requirement to a quote from your CV, scores the match with a fixed formula, lists the keywords you miss, and writes a cover letter from your real experience only. Free, nothing to install.
-version: 1.0.3
-tags: [jobs, cv, resume, cover-letter, ats, job-search, career, free]
-keywords: [CV match, resume match, ATS keywords, cover letter, job application, tailor CV, job search, free]
-use_cases:
-  - How well does my CV match this job ad?
-  - Which keywords am I missing?
-  - Write a cover letter for this job from my CV
+license: MIT
+metadata:
+  summary: Paste your CV and a job ad. Your agent maps every requirement to a quote from your CV, scores the match with a fixed formula, lists the keywords you miss, and writes a cover letter from your real experience only. Free, nothing to install.
+  version: 1.0.3
+  tags: [jobs, cv, resume, cover-letter, ats, job-search, career, free]
+  keywords: [CV match, resume match, ATS keywords, cover letter, job application, tailor CV, job search, free]
+  use_cases:
+    - How well does my CV match this job ad?
+    - Which keywords am I missing?
+    - Write a cover letter for this job from my CV
 ---
 
 # JobTrail Lite: free CV match and cover letter
@@ -62,6 +64,12 @@ in the CV):
 
 Then check the letter: every number and every skill in it must be in the CV or in what the user
 told you. Remove or ask about any that is not.
+
+## Example
+
+**Input:** A CV and a job ad asking for Python, SQL, Docker and "experience with dashboards".
+
+**Output:** Python: met - CV: "built ETL jobs in Python". SQL: met - CV: "wrote SQL reports". Docker: missing. Dashboards: partly - CV: "weekly KPI charts". Score: 3.5 of 4 = 88%. Missing keywords: Docker. Cover letter: built only from the quoted lines.
 
 ## Safety
 

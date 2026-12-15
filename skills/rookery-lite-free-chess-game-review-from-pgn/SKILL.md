@@ -1,15 +1,17 @@
 ---
 name: rookery-lite-free-chess-game-review-from-pgn
 description: Review a chess game the user pastes as PGN (exported from Lichess, chess.com or any app) - the opening, the turning points, the moves that look like mistakes and what to look at instead, and three lessons to take away - checking every move it mentions is legal in the game and saying clearly that this is a human-style review, not an engine evaluation. Instructions only, nothing to install. Use when the user wants feedback on a chess game they played.
-summary: Paste a chess game (PGN) and get a coach-style review - the opening, the turning points, the moves to rethink and three lessons. Every move it names is checked against the game, and it says plainly when a real engine is needed. Free, nothing to install.
-version: 1.0.0
-tags: [chess, game-review, pgn, lichess, chess-com, training, free]
-keywords: [chess game review, pgn, chess coach, my chess game, chess mistakes, lichess, chess.com, free]
-use_cases:
-  - Review this game I just played
-  - Where did my game go wrong?
-  - What opening did I play?
-  - Give me three things to work on from this game
+license: MIT
+metadata:
+  summary: Paste a chess game (PGN) and get a coach-style review - the opening, the turning points, the moves to rethink and three lessons. Every move it names is checked against the game, and it says plainly when a real engine is needed. Free, nothing to install.
+  version: 1.0.0
+  tags: [chess, game-review, pgn, lichess, chess-com, training, free]
+  keywords: [chess game review, pgn, chess coach, my chess game, chess mistakes, lichess, chess.com, free]
+  use_cases:
+    - Review this game I just played
+    - Where did my game go wrong?
+    - What opening did I play?
+    - Give me three things to work on from this game
 ---
 
 # Rookery Lite: free chess game review from a PGN
@@ -36,6 +38,12 @@ so every move you name must come from the game and every judgment says how sure 
    - It is in the PGN, at that move number, for that side.
    - Any move you suggest instead is legal in that position. If you are not sure, say "worth
      checking with an engine" instead of suggesting it.
+
+## Example
+
+**Input:** A pasted 34-move Lichess game, the user played Black.
+
+**Output:** Opening: Italian Game. Turning points: move 14 (Black played 14...Nxe4) and move 22. Moves to rethink: 14...Nxe4 - likely mistake, the knight is lost after 15.Re1; look at 14...O-O. Three lessons: castle before grabbing pawns ... Worth checking with an engine: move 22.
 
 ## Safety
 

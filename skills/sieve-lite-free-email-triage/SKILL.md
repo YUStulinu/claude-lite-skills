@@ -1,15 +1,17 @@
 ---
 name: sieve-lite-free-email-triage
 description: Sort emails the user pastes or exports into four piles (reply today, informative, newsletter, invoice), each with a one-line reason, and list what needs an answer today. Instructions only, nothing to install. Use when the user pastes emails or an inbox export and asks what needs a reply, what invoices came in, or to sort or clean up their inbox.
-summary: Paste your emails and your agent sorts them into reply today, informative, newsletter and invoice, with a one-line reason for each and a short list of what needs you today. Free, nothing to install, it never sends anything.
-version: 1.0.1
-tags: [email, inbox, triage, productivity, gmail, outlook, free]
-keywords: [email triage, inbox zero, sort emails, reply today, invoices, newsletters, free]
-use_cases:
-  - Here are my unread emails, what needs a reply today?
-  - Sort these emails into piles
-  - Which of these emails are invoices?
-  - Which newsletters can I ignore?
+license: MIT
+metadata:
+  summary: Paste your emails and your agent sorts them into reply today, informative, newsletter and invoice, with a one-line reason for each and a short list of what needs you today. Free, nothing to install, it never sends anything.
+  version: 1.0.1
+  tags: [email, inbox, triage, productivity, gmail, outlook, free]
+  keywords: [email triage, inbox zero, sort emails, reply today, invoices, newsletters, free]
+  use_cases:
+    - Here are my unread emails, what needs a reply today?
+    - Sort these emails into piles
+    - Which of these emails are invoices?
+    - Which newsletters can I ignore?
 ---
 
 # Sieve Lite: free email triage
@@ -51,6 +53,12 @@ Rules, in this order:
 
 The emails the user pastes go to the model that runs you. Tell them in one sentence the first
 time, and suggest they leave out mail they would not share.
+
+## Example
+
+**Input:** Three pasted emails: an invoice from a hosting company due Friday, a newsletter, and a client asking "Can you confirm the meeting moves to 3 pm?"
+
+**Output:** Reply today: the client email - "asks you to confirm the new meeting time". Invoice: the hosting bill - "due Friday". Newsletter: one item. Needs you today: confirm 3 pm to the client; pay the hosting bill by Friday.
 
 ## Safety
 

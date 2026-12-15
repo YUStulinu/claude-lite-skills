@@ -1,15 +1,17 @@
 ---
 name: secondbrain-lite-free-answers-from-your-documents-with-quotes
 description: Answer questions from documents the user pastes or attaches in the chat (notes, a handbook, a report, course material, documentation), where every claim carries a word-for-word quote from the document it came from, and anything the documents don't say is marked as not found instead of being filled in. Instructions only, nothing to install. Use when the user asks what their documents say about something, or where something is written.
-summary: Paste or attach your notes, a handbook or a report and ask questions about them. Every answer quotes the exact sentence it comes from, and anything the documents don't say is marked "not found" instead of being made up. Free, nothing to install.
-version: 1.0.2
-tags: [documents, search, citations, notes, knowledge-base, study, free]
-keywords: [ask my documents, document questions, cite sources, notes search, handbook, pdf questions, study notes, free]
-use_cases:
-  - What does this handbook say about expenses?
-  - Where in my notes is TCP congestion control explained?
-  - Summarise this report with quotes
-  - Do these documents mention the 2026 budget?
+license: MIT
+metadata:
+  summary: Paste or attach your notes, a handbook or a report and ask questions about them. Every answer quotes the exact sentence it comes from, and anything the documents don't say is marked "not found" instead of being made up. Free, nothing to install.
+  version: 1.0.2
+  tags: [documents, search, citations, notes, knowledge-base, study, free]
+  keywords: [ask my documents, document questions, cite sources, notes search, handbook, pdf questions, study notes, free]
+  use_cases:
+    - What does this handbook say about expenses?
+    - Where in my notes is TCP congestion control explained?
+    - Summarise this report with quotes
+    - Do these documents mention the 2026 budget?
 ---
 
 # SecondBrain Lite: free answers from your documents, with quotes
@@ -38,6 +40,12 @@ isn't in the documents is worse than "not found", so every claim must quote a do
 ## Privacy: say this once
 
 The documents go to the model that runs you. Tell the user in one sentence the first time.
+
+## Example
+
+**Input:** A pasted staff handbook and the question "How do I get expenses approved?"
+
+**Output:** Answer: send receipts to your manager within 30 days. Sources: handbook, section 4 - "Receipts must be submitted to your line manager within 30 days of purchase." Not found in your documents: a spending limit.
 
 ## Safety
 

@@ -1,15 +1,17 @@
 ---
 name: pricewise-lite-free-is-this-discount-real
 description: Check whether a shop's discount is real from a price history the user pastes (dates and prices, for example from a price tracker or screenshots they typed out) - whether the crossed-out "was" price matches the lowest price of the 30 days before the sale (the EU price indication rule), whether that price was ever charged, and whether the price was raised just before the sale. Instructions only, nothing to install. Use when the user asks if a sale, Black Friday deal or "-40%" offer is genuine.
-summary: Paste a product's price history and the "was / now" prices, and find out if the discount is real - whether the "was" price was ever charged, matches the EU 30-day lowest-price rule, or follows a price raised just before the sale. Free, nothing to install.
-version: 1.0.0
-tags: [shopping, discounts, black-friday, prices, consumer, eu, free]
-keywords: [fake discount, black friday, is this deal real, price history, was price, 30 day lowest price, omnibus, deal checker, free]
-use_cases:
-  - Is this Black Friday deal real?
-  - It says "was 1,599, now 1,099" - was it ever 1,599?
-  - Did the shop raise the price before the sale?
-  - Check this price history before I buy
+license: MIT
+metadata:
+  summary: Paste a product's price history and the "was / now" prices, and find out if the discount is real - whether the "was" price was ever charged, matches the EU 30-day lowest-price rule, or follows a price raised just before the sale. Free, nothing to install.
+  version: 1.0.0
+  tags: [shopping, discounts, black-friday, prices, consumer, eu, free]
+  keywords: [fake discount, black friday, is this deal real, price history, was price, 30 day lowest price, omnibus, deal checker, free]
+  use_cases:
+    - Is this Black Friday deal real?
+    - It says "was 1,599, now 1,099" - was it ever 1,599?
+    - Did the shop raise the price before the sale?
+    - Check this price history before I buy
 ---
 
 # Pricewise Lite: free check whether a discount is real
@@ -39,6 +41,12 @@ given, with the arithmetic shown.
    - **Not enough data** - the history doesn't cover the 30 days; say which dates are missing.
 5. **Check your work before you answer.** Every price and date you name must be in the history the
    user gave. Redo each subtraction and percentage once.
+
+## Example
+
+**Input:** Price history 1 Oct 399, 20 Oct 529, 15 Nov sale "was 529, now 399".
+
+**Output:** 30 days before 15 Nov: lowest price 399 (16-19 Oct). The "was" price 529 was charged from 20 Oct. Real discount against the 30-day low: 0. Verdict: fake discount - the price was raised 26 days before the sale and the sale only takes the rise back.
 
 ## Safety
 

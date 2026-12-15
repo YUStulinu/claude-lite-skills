@@ -7,7 +7,8 @@ They share one rule: **every claim has to point back to the text you gave it**. 
 exact clause, a CV match carries the line from your CV, a spending total adds up to the bank rows, and anything
 the text does not say is marked as not found instead of being made up.
 
-Each skill is a single `SKILL.md` file: instructions only, nothing to install, no API keys.
+Each skill is a single `SKILL.md` file: instructions only, nothing to install, no API keys. Each one has a
+short example of the input and the answer.
 
 ![Margin Lite](images/margin-lite.png)
 
@@ -30,8 +31,12 @@ Each skill is a single `SKILL.md` file: instructions only, nothing to install, n
 
 - **Claude Code**: copy a folder from `skills/` into `~/.claude/skills/` (or `.claude/skills/` in a project).
   Claude picks it up when your request matches its description.
-- **Claude.ai / Claude desktop**: zip one skill folder and upload it under Settings, Capabilities, Skills.
-- **Any other agent or chat**: paste the contents of `SKILL.md` at the start of the conversation.
+- **Claude.ai / Claude desktop**: zip one skill folder (the folder itself, with `SKILL.md` inside) and upload
+  the zip in the Skills section of the settings. The frontmatter uses only the keys Claude.ai accepts
+  (`name`, `description`, `license`, `metadata`).
+- **Other agents that read `SKILL.md`** (Codex, Cursor, Gemini CLI and others): put the folder in that agent's skills
+  folder, as its docs describe.
+- **Any chat without skill support**: paste the contents of `SKILL.md` at the start of the conversation.
 
 Then paste your text (the contract, the transcript, the bank rows, the PGN, the chapters you read) and ask.
 
