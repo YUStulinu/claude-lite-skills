@@ -4,7 +4,7 @@ description: Compare the user's CV with a job ad requirement by requirement, wit
 license: MIT
 metadata:
   summary: Paste your CV and a job ad. Your agent maps every requirement to a quote from your CV, scores the match with a fixed formula, lists the keywords you miss, and writes a cover letter from your real experience only. Free, nothing to install.
-  version: 1.0.3
+  version: 1.0.4
   tags: [jobs, cv, resume, cover-letter, ats, job-search, career, free]
   keywords: [CV match, resume match, ATS keywords, cover letter, job application, tailor CV, job search, free]
   use_cases:

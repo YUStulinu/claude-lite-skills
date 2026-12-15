@@ -4,7 +4,7 @@ description: Check whether a shop's discount is real from a price history the us
 license: MIT
 metadata:
   summary: Paste a product's price history and the "was / now" prices, and find out if the discount is real - whether the "was" price was ever charged, matches the EU 30-day lowest-price rule, or follows a price raised just before the sale. Free, nothing to install.
-  version: 1.0.0
+  version: 1.0.1
   tags: [shopping, discounts, black-friday, prices, consumer, eu, free]
   keywords: [fake discount, black friday, is this deal real, price history, was price, 30 day lowest price, omnibus, deal checker, free]
   use_cases:

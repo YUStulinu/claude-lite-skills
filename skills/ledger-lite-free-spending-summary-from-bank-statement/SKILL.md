@@ -4,7 +4,7 @@ description: Turn bank transactions the user pastes (rows copied from online ban
 license: MIT
 metadata:
   summary: Paste your bank transactions and see where your money goes, by category, with your subscriptions and biggest expenses. Every total is added up again before you see it, so numbers never come out of thin air. Free, nothing to install.
-  version: 1.0.1
+  version: 1.0.2
   tags: [finance, budget, bank-statement, spending, subscriptions, personal-finance, free]
   keywords: [bank statement, budget, spending, expenses, subscriptions, personal finance, csv, money, free]
   use_cases:

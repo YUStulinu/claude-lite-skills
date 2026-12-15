@@ -4,7 +4,7 @@ description: Explain a contract the user pastes (lease, job offer, freelance or 
 license: MIT
 metadata:
   summary: Paste a contract and get it in plain English - what you pay, what you must do, deadlines, penalties and one-sided terms. Every point quotes the exact sentence it comes from, so nothing is made up. Free, nothing to install.
-  version: 1.0.1
+  version: 1.0.2
   tags: [legal, contracts, contract-review, lease, plain-english, freelance, free]
   keywords: [contract review, contract explained, lease, rental agreement, job offer, terms, plain english, legal, free]
   use_cases:

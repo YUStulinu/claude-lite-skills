@@ -4,7 +4,7 @@ description: Plan a walking day (or a few days) in a city with the user's rules 
 license: MIT
 metadata:
   summary: Ask for "one day in Rome, max 1 km between sights, museums in the morning" and get a timed walking plan grouped by neighbourhood, with lunch and a rainy-day swap. Opening hours and distances you should check are marked, never guessed silently. Free, nothing to install.
-  version: 1.0.0
+  version: 1.0.1
   tags: [travel, itinerary, walking, city-break, trip-planner, sightseeing, free]
   keywords: [itinerary, walking tour, one day in, things to do, city break, trip planner, travel plan, free]
   use_cases:
