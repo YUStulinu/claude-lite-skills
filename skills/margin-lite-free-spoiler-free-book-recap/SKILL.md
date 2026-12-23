@@ -4,7 +4,7 @@ description: Answer questions about a book the user is reading - who is this cha
 license: MIT
 metadata:
   summary: Paste the chapters you've read and ask "who is this?" or "remind me what happened" - the answers come only from those pages, never from the ending, even for famous books. Free, nothing to install.
-  version: 1.0.1
+  version: 1.0.2
   tags: [books, reading, spoiler-free, recap, novels, book-club, free]
   keywords: [spoiler free, book recap, who is this character, story so far, reading companion, novel, book club, free]
   use_cases:

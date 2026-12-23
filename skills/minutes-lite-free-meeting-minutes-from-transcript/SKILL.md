@@ -4,7 +4,7 @@ description: Turn a meeting transcript the user pastes (from Zoom, Teams, Google
 license: MIT
 metadata:
   summary: Paste a meeting transcript and get minutes with decisions, action items and open questions. Every decision and action item quotes the transcript word for word, and owners or dates nobody said stay blank. Free, nothing to install.
-  version: 1.0.2
+  version: 1.0.3
   tags: [meetings, minutes, transcript, action-items, decisions, productivity, free]
   keywords: [meeting minutes, meeting summary, transcript, action items, decisions, zoom, teams, google meet, free]
   use_cases:

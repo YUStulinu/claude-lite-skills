@@ -4,7 +4,7 @@ description: Sort emails the user pastes or exports into four piles (reply today
 license: MIT
 metadata:
   summary: Paste your emails and your agent sorts them into reply today, informative, newsletter and invoice, with a one-line reason for each and a short list of what needs you today. Free, nothing to install, it never sends anything.
-  version: 1.0.2
+  version: 1.0.3
   tags: [email, inbox, triage, productivity, gmail, outlook, free]
   keywords: [email triage, inbox zero, sort emails, reply today, invoices, newsletters, free]
   use_cases:

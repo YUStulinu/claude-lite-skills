@@ -4,7 +4,7 @@ description: Review a chess game the user pastes as PGN (exported from Lichess, 
 license: MIT
 metadata:
   summary: Paste a chess game (PGN) and get a coach-style review - the opening, the turning points, the moves to rethink and three lessons. Every move it names is checked against the game, and it says plainly when a real engine is needed. Free, nothing to install.
-  version: 1.0.1
+  version: 1.0.2
   tags: [chess, game-review, pgn, lichess, chess-com, training, free]
   keywords: [chess game review, pgn, chess coach, my chess game, chess mistakes, lichess, chess.com, free]
   use_cases:

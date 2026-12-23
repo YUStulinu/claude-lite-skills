@@ -4,7 +4,7 @@ description: Answer questions from documents the user pastes or attaches in the 
 license: MIT
 metadata:
   summary: Paste or attach your notes, a handbook or a report and ask questions about them. Every answer quotes the exact sentence it comes from, and anything the documents don't say is marked "not found" instead of being made up. Free, nothing to install.
-  version: 1.0.3
+  version: 1.0.4
   tags: [documents, search, citations, notes, knowledge-base, study, free]
   keywords: [ask my documents, document questions, cite sources, notes search, handbook, pdf questions, study notes, free]
   use_cases:
