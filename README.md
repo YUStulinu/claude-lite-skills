@@ -55,3 +55,7 @@ private) and what you expected.
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+---
+
+[Commit history](https://github.com/YUStulinu/claude-lite-skills/commits/main/) · [Contributors](https://github.com/YUStulinu/claude-lite-skills/graphs/contributors)
