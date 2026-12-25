@@ -28,7 +28,8 @@ python skills/pdf-tables-to-excel-offline/scripts/pdftables.py extract report.pd
 What was measured: PDFs of 72 tables printed by Excel from invented data (71 with every cell right), and 200 PDFs of
 generated tables printed by a browser (197 right). The layout rules were tuned on part of these files; on the last 24 Excel files, which were new
 to it, 23 were right. It has no OCR, so a scan has to be read by eye, and charts or code listings can be taken for a table.
-It is also on [Agensi](https://agensi.io/skills/pdf-tables-to-excel-and-csv-offline-no-api-key).
+It is also on [Agensi](https://agensi.io/skills/pdf-tables-to-excel-and-csv-offline-no-api-key),
+[Gumroad](https://iustinprodan.gumroad.com/l/pdf-tables) and [Payhip](https://payhip.com/b/yH8tj), free there too.
 
 ## The ten Lite skills
 
