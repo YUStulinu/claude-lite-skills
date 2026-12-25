@@ -1,18 +1,36 @@
 # Free Claude skills that quote their source
 
-Ten free agent skills for everyday tasks: contracts, CVs, bank statements, meeting transcripts, your own
+Eleven free agent skills for everyday tasks: PDF tables, contracts, CVs, bank statements, meeting transcripts, your own
 documents, books, chess games, shop discounts, email and city walks.
 
 They share one rule: **every claim has to point back to the text you gave it**. A contract point carries the
 exact clause, a CV match carries the line from your CV, a spending total adds up to the bank rows, and anything
 the text does not say is marked as not found instead of being made up.
 
-Each skill is a single `SKILL.md` file: instructions only, nothing to install, no API keys. Each one has a
-short example of the input and the answer.
+Ten of them are a single `SKILL.md` file: instructions only, nothing to install, no API keys, with a short
+example of the input and the answer. The eleventh, PDF tables to Excel, also has a script and needs Python 3.10 or
+newer, with no packages.
 
 ![Margin Lite](images/margin-lite.png)
 
-## The skills
+## PDF tables to Excel, offline
+
+[`skills/pdf-tables-to-excel-offline`](skills/pdf-tables-to-excel-offline/SKILL.md) copies the tables of a PDF into an Excel
+workbook or CSV files on your own computer. Numbers stay numbers, a table that runs over several pages becomes one
+sheet, and total rows are added up again. It also works without an agent:
+
+```
+python skills/pdf-tables-to-excel-offline/scripts/pdftables.py extract report.pdf -o report.xlsx
+```
+
+![PDF tables to Excel](images/pdf-tables.png)
+
+What was measured: PDFs of 72 tables printed by Excel from invented data (71 with every cell right), and 200 PDFs of
+generated tables printed by a browser (197 right). The layout rules were tuned on part of these files; on the last 24 Excel files, which were new
+to it, 23 were right. It has no OCR, so a scan has to be read by eye, and charts or code listings can be taken for a table.
+It is also on [Agensi](https://agensi.io/skills/pdf-tables-to-excel-and-csv-offline-no-api-key).
+
+## The ten Lite skills
 
 | Skill | What it does | Links |
 |---|---|---|
@@ -42,7 +60,7 @@ Then paste your text (the contract, the transcript, the bank rows, the PGN, the 
 
 ## Free and full versions
 
-These Lite skills work on text you paste. The full versions add scripts: they read PDF, Word and EPUB files,
+The Lite skills work on text you paste. The full versions add scripts: they read PDF, Word and EPUB files,
 run Stockfish on chess games, export reports, and check quotes and totals in code instead of trusting the model.
 They are linked in the table above and in each `SKILL.md`. All ten full versions together:
 https://iustinprodan.gumroad.com/l/all10skills (also on [Agensi](https://agensi.io/skills/all-10-agent-skills-complete-bundle), [Payhip](https://payhip.com/b/go7vK) and [AgentAlley](https://agentalley.io/item/?slug=all-10-agent-skills-complete-bundle))
