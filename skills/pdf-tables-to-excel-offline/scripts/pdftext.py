@@ -3,7 +3,7 @@
     pages(data, layout=False)   the text of each page in reading order; layout=True keeps table columns apart
     words(data)                 per page: (x0, x1, y_from_top, font_size, text) for each word, in points;
                                 y is the line the word stands on, measured from the top of the page
-    info(data)                  {"pages", "encrypted", "image_only_pages", "producer"}
+    info(data)                  {"pages", "encrypted", "image_only_pages", "large_image_pages", "producer"}
 
 `data` is the content of the file as bytes. Every failure is a PdfError with a message for the end user.
 There is no OCR: a scanned page has text only if the scanner software stored it, see image_only_pages.
@@ -1957,7 +1957,9 @@ def keep_cells(band: list[list[Segment]]) -> bool:
     """False when the cells pair line by line, so that rows are the better reading."""
     spans = [(min(s.x0 for s in c), max(s.x1 for s in c), c[0].y, c[-1].y, c) for c in band]
     wrapped = [a for a in spans if len(a[4]) > 1]
-    if not any(b[0] >= a[1] - 1 and b[2] <= a[3] + 1 and b[3] >= a[2] - 1 for a in wrapped for b in spans):
+    in_order = [b[0] for b in sorted(spans, key=lambda b: b[4][0].order)]
+    in_order = in_order == sorted(in_order)  # drawn from left to right: a label at half the height of its text comes first
+    if not any((b[0] >= a[1] - 1 or in_order and b[1] <= a[0] + 1) and b[2] <= a[3] + 1 and b[3] >= a[2] - 1 for a in wrapped for b in spans):
         return False
     for _, _, _, _, cell in wrapped:
         if len(cell) > 2 and sum(any(ch.isdigit() for ch in s.words[0][4]) for s in cell) > 0.7 * len(cell) and all(len(s.words) < 3 for s in cell):
@@ -2045,6 +2047,9 @@ def is_table(left: list[Segment], right: list[Segment], top: float, bottom: floa
     if all(numeric) or by_turns:
         return True
     ys = [r[0].y for r in more]
+    longer = left if more is sides[0] else right
+    if margin_headings(fewer, sorted({s.y for s in longer if top - s.size < s.y < bottom + s.size}), prose[sides.index(fewer)]):
+        return True
     paired = in_parts = 0
     for r in fewer:
         i = bisect_right(ys, r[0].y + 0.3 * r[0].size) - 1
@@ -2056,6 +2061,22 @@ def is_table(left: list[Segment], right: list[Segment], top: float, bottom: floa
     if in_parts >= 0.6 * paired:  # more than two columns
         return True
     return switches > 1 or max(prose) < 4 or any(numeric)
+
+
+def margin_headings(fewer: list[list[Segment]], ys: list[float], prose: float) -> bool:
+    """Short headings far apart in the margin, each beside the text it belongs to. They move to the exact height of that line."""
+    steps = sorted(b[0].y - a[0].y for a, b in zip(fewer, fewer[1:]))
+    capitals = all(w[4].isupper() for r in fewer for s in r for w in s.words if any(c.isalpha() for c in w[4]))
+    if prose >= 4 or len(ys) < (2 if capitals else 3) * len(fewer) or not steps or steps[len(steps) // 2] <= 2.2 * fewer[0][0].size:
+        return False
+    beside = [min(ys, key=lambda y: abs(y - r[0].y)) for r in fewer]
+    reach = 0.6 if capitals else 0.2  # other short lines may be a column of their own that happens to stand beside the text
+    if any(abs(y - r[0].y) > reach * r[0].size for y, r in zip(beside, fewer)):
+        return False
+    for y, r in zip(beside, fewer):
+        for s in r:
+            s.y = y
+    return True
 
 
 def turned(p: Piece, k: int, width: float, height: float):
@@ -2175,6 +2196,13 @@ def words(data: bytes) -> list[list[tuple[float, float, float, float, str]]]:
 
 
 def info(data: bytes) -> dict:
-    doc, found = _read(data, lambda page: bool(page.images) and not page.pieces)
-    return {"pages": len(found), "encrypted": doc.crypt is not None, "image_only_pages": [i for i, x in enumerate(found, 1) if x],
+    def pictures(page: Page) -> str:
+        if page.images and not page.pieces:
+            return "only"
+        few = sum(len(p.text) for p in page.pieces) < 600 and not any(p.invisible for p in page.pieces)  # invisible: the text of a scan
+        return "large" if few and page.covered >= 0.4 * page.width * page.height else ""
+
+    doc, found = _read(data, pictures)
+    return {"pages": len(found), "encrypted": doc.crypt is not None, "image_only_pages": [i for i, x in enumerate(found, 1) if x == "only"],
+            "large_image_pages": [i for i, x in enumerate(found, 1) if x == "large"],  # little text beside a picture that may hold more
             "producer": text_string(doc.get(doc.dict(doc.trailer.get("Info")), "Producer")).strip("\0 ")}

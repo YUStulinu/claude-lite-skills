@@ -488,7 +488,8 @@ def find_tables(data: bytes, pages: set[int] | None = None, forced: dict[int, li
         found += here
     tables = [t for t in (join_pages(found, heights) if join else found) if len(t.rows) > 1 or t.pages[0] in (forced or {})]
     scans = [p for p in info["image_only_pages"] if not pages or p in pages]
-    return tables, {"pages": info["pages"], "scanned_pages": scans, "numbers_outside_tables": loose}
+    pictures = [p for p in info["large_image_pages"] if not pages or p in pages]
+    return tables, {"pages": info["pages"], "scanned_pages": scans, "pages_with_a_large_picture": pictures, "numbers_outside_tables": loose}
 
 
 # Numbers
@@ -557,6 +558,20 @@ def to_number(s: str, decimal: str | None) -> tuple[str, str] | None:
     return format(value.normalize(), "f") if value else "0", shape
 
 
+def two_values(rows: list[list[str]]) -> list[tuple[int, int, str]]:
+    """(row, column, text) of cells with two numbers, or with a heading and the first number below it."""
+    out = []
+    for c, column in enumerate(zip(*rows)):
+        numeric = sum(map(is_number, column)) >= 0.5 * sum(map(bool, column)) > 0
+        for i, x in enumerate(column):
+            parts = x.split()
+            if len(parts) < 2 or like_number(x) or not re.search(r"\d[.,]\d", x):
+                continue
+            if all(map(is_number, parts)) or (i == 0 and numeric and re.search(r"\d[.,]\d\d$", x)):
+                out.append((i + 1, c + 1, x))
+    return out
+
+
 def typed(tables: list[Table]) -> list[list[list]]:
     """Every cell as text or as (number, format). What can be read in two ways stays text and is noted."""
     everywhere = marks([x for t in tables for r in t.rows for x in r])
@@ -584,6 +599,9 @@ def typed(tables: list[Table]) -> list[list[list]]:
             columns.append(cells)
         if unclear:
             t.notes.append(f"{len(unclear)} numbers such as {unclear[0]} could be thousands or decimals and stay text: pass --decimal . or --decimal ,")
+        if two := two_values(t.rows):
+            t.notes.append(f"{len(two)} cells hold two values and stay text, such as \"{two[0][2]}\" in row {two[0][0]}, column {two[0][1]}: "
+                           "pass the column borders with --columns")
         bad = sum(x.count(UNKNOWN) for r in t.rows for x in r)
         if bad:
             t.notes.append(f"{bad} characters have no meaning in the PDF and show as {UNKNOWN}")
@@ -799,6 +817,8 @@ def main(argv: list[str] | None = None) -> int:
                 check.append([str(e["table"]), e["where"], str(e["rows"]), str(e["columns"]), "; ".join(e["totals"] + e["notes"]) or "no total row to check"])
             if facts["scanned_pages"]:
                 check.append(["", "", "", "", f"Scanned pages, not read: {', '.join(map(str, facts['scanned_pages']))}"])
+            if facts.get("pages_with_a_large_picture"):
+                check.append(["", "", "", "", f"Pages with a large picture, whose text is not read: {', '.join(map(str, facts['pages_with_a_large_picture']))}"])
             write_xlsx(path, [(f"Table {i + 1}", cells[i]) for i in chosen] + [("Check", check)])
             if a.csv:
                 a.csv.mkdir(parents=True, exist_ok=True)

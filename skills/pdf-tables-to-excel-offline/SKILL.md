@@ -4,7 +4,7 @@ description: Copy the tables of a PDF (report, price list, invoice, financial st
 license: MIT
 metadata:
   summary: Copies the tables of a PDF into Excel or CSV on your own computer. Numbers stay numbers, tables that run over several pages become one sheet, and total rows are added up again. Needs only Python.
-  version: 1.1.0
+  version: 1.1.1
   tags: [pdf, excel, csv, tables, data-extraction, offline, privacy]
   keywords: [PDF to Excel, PDF to CSV, extract tables from PDF, PDF table, convert PDF, xlsx, spreadsheet, price list, invoice, financial statement, report, offline]
   use_cases:
@@ -51,7 +51,7 @@ Below, `SKILL` is the folder of this file. Use `python3` where `python` is missi
    `show "FILE.pdf" --page N`, which prints the lines of a page as they stand in the PDF.
 
 5. **Tell the user** where the file is, how many tables and rows it has, and everything the script
-   reported under `totals`, `notes`, `scanned_pages` and `numbers_outside_tables` that matters for
+   reported under `totals`, `notes`, `scanned_pages`, `pages_with_a_large_picture` and `numbers_outside_tables` that matters for
    them. If a total says DIFFERS, give both numbers and the row. Do not correct a number yourself: the
    mistake can be in the document.
 
@@ -62,7 +62,8 @@ Below, `SKILL` is the folder of this file. Use `python3` where `python` is missi
 | Two columns in one, or one column split | `show "FILE.pdf" --page N` prints `[left-right]` for each piece of text. Choose the x of each border and pass `--columns "N:120,300,410"`. That page is then read as one table, so remove rows that are not part of it, and say so. |
 | A note says that numbers "could be thousands or decimals" | `1.234` can be one thousand or one and a bit. Look at the document (country, currency, other pages), then pass `--decimal ,` or `--decimal .`. Ask the user if you cannot tell. |
 | Two tables were joined, or one was not | `--no-join` keeps the pages apart. |
-| `scanned_pages` lists pages | Those pages are pictures and the script cannot read them. See "Scanned pages" below. |
+| A note says that cells "hold two values" | The border between two columns was not found there. Use `--columns` as in the first line of this list. |
+| `scanned_pages` or `pages_with_a_large_picture` lists pages | Those pages are pictures, or hold a picture that can contain a table. The script cannot read them. See "Scanned pages" below. |
 | `error:` with a password message | Ask the user for a copy without a password. Do not ask for the password. |
 | No table found (exit code 1) | Use `show` to see if the page has a table at all. If so, use `--columns`. |
 
